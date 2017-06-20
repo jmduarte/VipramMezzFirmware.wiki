@@ -7,6 +7,8 @@ This is the working document for the VIPRAM mezzanine firmware package.
 1. [Installation instructions](#installation-instructions)
 2. [Hooking up the mezzanine](#hooking-up-the-mezzanine)
 3. [Loading the firmware](#loading-the-firmware)
+4. [Running an example test](#running-an-example-test)
+4. [Running a stress test](#running-a-stress-test)
 
 ## Installation instructions
 
@@ -39,13 +41,13 @@ This will set up the environment and launch ChipScope PRO Analyzer
  * Press "OK"
  * Wait for programming to complete. Progress bar in bottom-right corner
 
-## Running a simple test
+## Running an example test
 Open a new terminal and run
 ```bash
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
-The simple test is coded in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/master/TestingPackage2015/example1.py]]. There, we load just one pattern.
+The example test is coded in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/master/TestingPackage2015/example1.py]]. There, we load just one pattern.
 
 This produces the following dat/tmp_i.txt input instruction file
 ```
@@ -62,6 +64,7 @@ This produces the following dat/tmp_i.txt input instruction file
 011111111111111111111111111111111000000001100011110110111101111010001011110111101000101111011110100010111101111010001
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
+
 ## Running a stress test
 Run
 ```bash
