@@ -47,7 +47,7 @@ Open a new terminal and run
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
-The example test is coded in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/master/TestingPackage2015/example1.py]]. There, we load just one pattern.
+The example test is coded in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. There, we load just one pattern.
 
 This produces the following dat/tmp_i.txt input instruction file
 ```
