@@ -56,21 +56,22 @@ python Run_Original.py --odir dat --runExampleTest -v 2>&1 | tee test_simple.log
 This runs the example test (found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v).  _--odir dat_ writes the instruction file to the _/dat/_ folder, and _2>&1 | tee test\_simple.log_ writes the terminal display to _test\_simple.log_.
 
 Verbose mode displays the instruction lines as they are written. In verbose mode, the following lines should appear in the terminal. They may also be found in _test_simple.log_.
-```bash
-InputD_bit0 InputD InputC_bit0 InputC InputB_bit0 InputB InputA_bit0 InputA ColAdr RowAdr EventReset LatchData Primary RunMode Miss0 Miss1 Miss2 RequireLayerA CheckData dataExpected compareNow
---- olinehex =, i:  1    1 0000 1 0000 1 0000 1 0000 000 000 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  2    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  3    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  4    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 1 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  5    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 1 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  6    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  7    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 0 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  8    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 0 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  9    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 1 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  10    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 1 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  11    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 0 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
---- olinehex =, i:  12    0 0000 0 0000 0 0000 0 0000 000 001 1 0 0 1 1 0 0 0 0 00000000000000000000000000000000 0 
-```
+
+| `InputD_bit0` | `InputD` | `InputC_bit0`| `InputC`| `InputB_bit0` | `InputB` | `InputA_bit0` | `InputA` | `ColAdr` | `RowAdr` | `EventReset` | `LatchData` | `Primary` | `RunMode` | `Miss0` | `Miss1` | `Miss2` | `RequireLayerA` | `CheckData` | `dataExpected` | `compareNow` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0000 | 1 | 0000 | 1 | 0000 | 1 | 0000 | 000 | 000 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11111111111111111111111111111111 | 0 |
+|1|0fff|1|0fff|1|0fff|1|0fff|01b|063|0|0|1|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0fff|1|0fff|1|0fff|1|0fff|01b|063|0|0|1|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0fff|1|0fff|1|0fff|1|0fff|01b|063|0|1|1|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0fff|1|0fff|1|0fff|1|0fff|01b|063|0|1|1|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0fff|1|0fff|1|0fff|1|0fff|01b|063|0|0|1|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|0|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|0|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|1|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|1|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|0|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
+|0|0000|0|0000|0|0000|0|0000|000|001|1|0|0|1|1|0|0|0|0|00000000000000000000000000000000|0|
+
 
 Running this test produces the following input instruction file in _/dat/tmp_i.txt_. This is written from the above lines, except hexadecimal is converted to binary and lines are reversed.
 ```
