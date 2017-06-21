@@ -28,7 +28,7 @@ TODO
 
 ## Loading the firmware
  * Set up ROOT: run 'setupHAL.sh'
- * To do so, you may type the following into the terminal:
+ * To do so, type the following into the terminal:
 ```bash
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 ```
@@ -55,7 +55,24 @@ python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
 The example test is coded in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. There, we load just one pattern.
 
-This produces the following dat/tmp_i.txt input instruction file
+While the test is running, the following lines should appear in the terminal:
+```bash
+InputD_bit0 InputD InputC_bit0 InputC InputB_bit0 InputB InputA_bit0 InputA ColAdr RowAdr EventReset LatchData Primary RunMode Miss0 Miss1 Miss2 RequireLayerA CheckData dataExpected compareNow
+--- olinehex =, i:  1    1 0000 1 0000 1 0000 1 0000 000 000 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  2    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  3    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  4    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 1 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  5    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 1 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  6    1 0fff 1 0fff 1 0fff 1 0fff 01b 063 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  7    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 0 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  8    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 0 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  9    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 1 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  10    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 1 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  11    1 0bde 1 0bde 1 0bde 1 0bde 01b 063 0 0 0 0 0 0 0 0 0 11111111111111111111111111111111 0 
+--- olinehex =, i:  12    0 0000 0 0000 0 0000 0 0000 000 001 1 0 0 1 1 0 0 0 0 00000000000000000000000000000000 0 
+```
+
+Running this test produces the following dat/tmp_i.txt input instruction file. This is interpreted from the above lines, with hexadecimal converted to binary and the ordering reversed.
 ```
 011111111111111111111111111111111000001000000000000000000000000000001000000000000000100000000000000010000000000000001
 011111111111111111111111111111111000001001100011110111111111111110001111111111111000111111111111100011111111111110001
@@ -70,6 +87,7 @@ This produces the following dat/tmp_i.txt input instruction file
 011111111111111111111111111111111000000001100011110110111101111010001011110111101000101111011110100010111101111010001
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
+
 
 ## Running a stress test
 Run
