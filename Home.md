@@ -53,7 +53,7 @@ Open a new terminal and run the following:
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest -v 2>&1 | tee test_simple.log
 ```
-This runs the example test (found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v).  _--odir dat_ writes the temp files to the _/dat/_ folder, and _2>&1 | tee test\_simple.log_ writes the terminal display to _test\_simple.log_.
+This runs the example test (found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v).  _--odir dat_ writes the instruction file to the _/dat/_ folder, and _2>&1 | tee test\_simple.log_ writes the terminal display to _test\_simple.log_.
 
 Verbose mode displays the instruction lines as they are written. In verbose mode, the following lines should appear in the terminal. They may also be found in _test_simple.log_.
 ```bash
