@@ -14,35 +14,38 @@ This is the working document for the VIPRAM mezzanine firmware package.
 
 TODO
 
-## Hooking up the mezzanine
- * Plug in the power supply to the mezzanine
- * Plug in Ethernet chord from the back of the computer into mezzanine
- * Plug JTAG into mezzanine, and the USB end into the computer
-   * Power Supply:
-     * Turn on the 2nd (right side) power supply. It should have the following settings:
-       * Out 1: ~3.5 V
-       * Out 2: ~12 V
- * Press shift and then press CURRENT ↑ / VOLTS ↑ to switch between Out 1 / Out 2
- * Press ON/OFF to toggle power current to the mezzanine. If set up properly, green light should be on underneath
+## Setting up the mezzanine
+ * Plug in the power supply to the mezzanine.
+ * Plug in Ethernet chord from the computer into the mezzanine.
+ * Plug JTAG into the mezzanine (and the USB end into the computer).
+ * Power Supply:
+   * Turn on the 2nd (right-side) power supply. It should have the following settings:
+     * Out 1: ~3.5 V
+     * Out 2: ~12 V
+   * Press shift and then press CURRENT ↑ / VOLTS ↑ to switch between Out 1 / Out 2
+   * Press ON/OFF to toggle power current to the mezzanine. If the power supply is hooked up properly, a green light should be on underneath the mezzanine.
 
 ## Loading the firmware
- * Type the following into the terminal on vipramteststand.fnal.gov:
+ * Set up ROOT: run 'setupHAL.sh'
+ * To do so, you may type the following into the terminal:
 ```bash
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
-source /home/ntran/Documents/VipramTesting2015/VipramMezzFirmware/mymezz1/setup_environment.sh
-analyzer &
 ```
-This will set up the environment and launch ChipScope PRO Analyzer
- * In ChipScope PRO Analyzer window, press "OK" twice
+##Setting up ChipScope PRO Analyzer
+_Note: The following is not necessary to run tests on the mezzanine. I haven't even used this at all._
+Doing the following will launch ChipScope PRO Analyzer and set up its environment
+'''source /home/ntran/Documents/VipramTesting2015/VipramMezzFirmware/mymezz1/setup_environment.sh
+analyzer &'''
+ * In the ChipScope PRO Analyzer window, press "OK" twice
  * Go to JTAG Chain in the toolbar and select Xlink Platform USB Cable
  * Right click DEV:0 MyDeviceO under New Project > JTAG Chain
  * Choose "Configure"
  * Press "Select New File" and open /home/ntran/Documents/top.bit
  * Press "OK"
- * Wait for programming to complete. Progress bar in bottom-right corner
+ * Wait for programming to complete (progress displayed in bottom-right corner)
 
 ## Running an example test
-Open a new terminal and run
+Open a new terminal and run the following:
 ```bash
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
