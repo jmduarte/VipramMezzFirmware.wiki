@@ -64,7 +64,7 @@ def exampleTest(filename):
 	inputPattern.close();
         return inputPattern;
 ```
-In exampleTest(), the mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
+In `exampleTest()`, the mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
 
 | `InputD_bit0` | `InputD` | `InputC_bit0`| `InputC`| `InputB_bit0` | `InputB` | `InputA_bit0` | `InputA` | `ColAdr` | `RowAdr` | `EventReset` | `LatchData` | `Primary` | `RunMode` | `Miss0` | `Miss1` | `Miss2` | `RequireLayerA` | `CheckData` | `dataExpected` | `compareNow` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -96,6 +96,13 @@ Running the example test produces the following input instruction file in _/dat/
 011111111111111111111111111111111000000001100011110110111101111010001011110111101000101111011110100010111101111010001
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
+
+Note the majority logic variable given as input to `initializeRunPhase()` is defined by the following
+* [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`]
+* `Miss0` means we require all 4 CAM cells
+* `Miss1` means we require at least 3
+* `Miss2` means we require at least 2
+* `RequireLayerA` means layer A is required
 
 <What happens next?>
 
