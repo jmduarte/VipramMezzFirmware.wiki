@@ -7,6 +7,7 @@ This is the working document for the VIPRAM mezzanine firmware package.
 1. [Installation instructions](#installation-instructions)
 2. [Hooking up the mezzanine](#hooking-up-the-mezzanine)
 3. [Loading the firmware](#loading-the-firmware)
+3. [Setting up ChipScope PRO Analyzer](#setting-up-chipscope-pro-analyzer)
 4. [Running an example test](#running-an-example-test)
 4. [Running a stress test](#running-a-stress-test)
 
