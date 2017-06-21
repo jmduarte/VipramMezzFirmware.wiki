@@ -53,9 +53,18 @@ Open a new terminal and run the following:
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
-This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _dat_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_.
+This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _dat_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_. The entire code for the example test can be seen below.
+```python
+def exampleTest(filename):
 
-The mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
+	inputPattern = inputBuilder("dat/"+filename+".root");
+	inputPattern.initializeLoadPhase();
+	inputPattern.loadUniformPatterns(99, 27, 4095, 1);
+	inputPattern.initializeRunPhase( [1,0,0,0] );
+	inputPattern.close();
+        return inputPattern;
+```
+In exampleTest(), the mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
 
 | `InputD_bit0` | `InputD` | `InputC_bit0`| `InputC`| `InputB_bit0` | `InputB` | `InputA_bit0` | `InputA` | `ColAdr` | `RowAdr` | `EventReset` | `LatchData` | `Primary` | `RunMode` | `Miss0` | `Miss1` | `Miss2` | `RequireLayerA` | `CheckData` | `dataExpected` | `compareNow` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -72,8 +81,7 @@ The mezzanine instructions are structured as [[follows|https://github.com/jmduar
 |1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|0|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
 |0|0000|0|0000|0|0000|0|0000|000|001|1|0|0|1|1|0|0|0|0|00000000000000000000000000000000|0|
 
-
-Running the example test produces the following input instruction file in _/dat/tmp_i.txt_. This is written from the above structure, except hexadecimal is converted to binary and lines are reversed horizontally.
+Running the example test produces the following input instruction file in _/dat/tmp_i.txt_. This is written using the above structure, except hexadecimal is converted to binary and lines are reversed horizontally.
 ```
 011111111111111111111111111111111000001000000000000000000000000000001000000000000000100000000000000010000000000000001
 011111111111111111111111111111111000001001100011110111111111111110001111111111111000111111111111100011111111111110001
@@ -89,9 +97,12 @@ Running the example test produces the following input instruction file in _/dat/
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
+<What happens next?>
+
 
 ## Running a stress test
-Run
+Run the following:
 ```bash
 python Run_Original.py --odir dat --runStressTest --NStress 50 --freq 50 2>&1 | tee test_50_50.log
 ```
+This runs a simulated stress test at NStress = 50% and frequency = 50.
