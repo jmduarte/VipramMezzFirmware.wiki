@@ -33,10 +33,12 @@ TODO
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 ```
 ## Setting up ChipScope PRO Analyzer
-_Note: The following is not necessary to run tests on the mezzanine. I haven't even used this at all._  
-Doing the following will launch ChipScope PRO Analyzer and set up its environment  
-```source /home/ntran/Documents/VipramTesting2015/VipramMezzFirmware/mymezz1/setup_environment.sh
-analyzer &```
+_Note: The following is not necessary to run tests on the mezzanine. You probably won't need this (I don't know what this is for)._  
+Doing the following will launch ChipScope PRO Analyzer and set up its environment:
+```bash
+source /home/ntran/Documents/VipramTesting2015/VipramMezzFirmware/mymezz1/setup_environment.sh
+analyzer &
+```
  * In the ChipScope PRO Analyzer window, press "OK" twice
  * Go to JTAG Chain in the toolbar and select Xlink Platform USB Cable
  * Right click DEV:0 MyDeviceO under New Project > JTAG Chain
