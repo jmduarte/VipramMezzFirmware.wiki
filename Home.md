@@ -53,7 +53,7 @@ Open a new terminal and run the following:
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest -v 2>&1 | tee test_simple.log
 ```
-This runs the example test (coded in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v). Verbose mode displays the instruction lines as they are written. The following lines should appear in the terminal. They can also be found in test_simple.log.
+This runs the example test ([[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v). Verbose mode displays the instruction lines as they are written. The following lines should appear in the terminal. They can also be found in test_simple.log.
 ```bash
 InputD_bit0 InputD InputC_bit0 InputC InputB_bit0 InputB InputA_bit0 InputA ColAdr RowAdr EventReset LatchData Primary RunMode Miss0 Miss1 Miss2 RequireLayerA CheckData dataExpected compareNow
 --- olinehex =, i:  1    1 0000 1 0000 1 0000 1 0000 000 000 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
