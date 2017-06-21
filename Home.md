@@ -55,7 +55,7 @@ python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
 This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _dat_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_.
 
-The Mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
+The Mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
 
 | `InputD_bit0` | `InputD` | `InputC_bit0`| `InputC`| `InputB_bit0` | `InputB` | `InputA_bit0` | `InputA` | `ColAdr` | `RowAdr` | `EventReset` | `LatchData` | `Primary` | `RunMode` | `Miss0` | `Miss1` | `Miss2` | `RequireLayerA` | `CheckData` | `dataExpected` | `compareNow` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
