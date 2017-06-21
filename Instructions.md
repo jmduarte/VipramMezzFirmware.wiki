@@ -103,7 +103,7 @@ Note the majority logic variable given as input to `initializeRunPhase()` is def
 * `Miss2` means we require at least 2
 * `RequireLayerA` means layer A is required
 
-<What happens next?>
+Next: add checkPattern() and see what new lines are added to the instructions
 
 
 ## Running a stress test
