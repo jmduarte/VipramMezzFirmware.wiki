@@ -97,8 +97,7 @@ Running the example test produces the following input instruction file in _/dat/
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
-Note the majority logic variable given as input to `initializeRunPhase()` is defined by the following
-* [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`]
+Note the majority logic variable given as input to `initializeRunPhase()` is defined as [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`], where
 * `Miss0` means we require all 4 CAM cells
 * `Miss1` means we require at least 3
 * `Miss2` means we require at least 2
