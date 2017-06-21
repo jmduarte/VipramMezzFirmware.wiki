@@ -53,9 +53,9 @@ Open a new terminal and run the following:
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
-This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _/dat/_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_.
+This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _dat_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_.
 
-Verbose mode displays the instruction lines as they are written. In verbose mode, the following lines should appear in the terminal. They may also be found in _test_simple.log_.
+The Mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
 
 | `InputD_bit0` | `InputD` | `InputC_bit0`| `InputC`| `InputB_bit0` | `InputB` | `InputA_bit0` | `InputA` | `ColAdr` | `RowAdr` | `EventReset` | `LatchData` | `Primary` | `RunMode` | `Miss0` | `Miss1` | `Miss2` | `RequireLayerA` | `CheckData` | `dataExpected` | `compareNow` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ Verbose mode displays the instruction lines as they are written. In verbose mode
 |0|0000|0|0000|0|0000|0|0000|000|001|1|0|0|1|1|0|0|0|0|00000000000000000000000000000000|0|
 
 
-Running this test produces the following input instruction file in _/dat/tmp_i.txt_. This is written from the above lines, except hexadecimal is converted to binary and lines are reversed.
+Running the example test produces the following input instruction file in _/dat/tmp_i.txt_. This is written from the above structure, except hexadecimal is converted to binary and lines are reversed horizontally.
 ```
 011111111111111111111111111111111000001000000000000000000000000000001000000000000000100000000000000010000000000000001
 011111111111111111111111111111111000001001100011110111111111111110001111111111111000111111111111100011111111111110001
