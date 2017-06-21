@@ -53,7 +53,9 @@ Open a new terminal and run the following:
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest -v 2>&1 | tee test_simple.log
 ```
-This runs the example test (found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v). _--odir dat_ writes the temp files to the _/dat/_ folder, and _2>&1 | tee test\_simple.log_ copies the terminal display to _test\_simple.log_ Verbose mode displays the instruction lines as they are written. In verbose mode, the following lines should appear in the terminal. They can also be found in _test_simple.log_.
+This runs the example test (found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]) in verbose mode (-v).  _--odir dat_ writes the temp files to the _/dat/_ folder, and _2>&1 | tee test\_simple.log_ writes the terminal display to _test\_simple.log_.
+
+Verbose mode displays the instruction lines as they are written. In verbose mode, the following lines should appear in the terminal. They may also be found in _test_simple.log_.
 ```bash
 InputD_bit0 InputD InputC_bit0 InputC InputB_bit0 InputB InputA_bit0 InputA ColAdr RowAdr EventReset LatchData Primary RunMode Miss0 Miss1 Miss2 RequireLayerA CheckData dataExpected compareNow
 --- olinehex =, i:  1    1 0000 1 0000 1 0000 1 0000 000 000 0 0 1 0 0 0 0 0 0 11111111111111111111111111111111 0 
