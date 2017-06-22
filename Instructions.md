@@ -96,13 +96,24 @@ Running the example test produces the following input instruction file in _/dat/
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
-Note that the [[majority logic variable|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L438]] given as input to [[`initializeRunPhase()`|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L405]] is defined as [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`], where
+Note that the [[majority logic variable|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L438]] given as input to [[initializeRunPhase()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L405]] is defined as [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`], where
 * `Miss0` means we require all 4 CAM cells to match
 * `Miss1` means we require at least 3 to match
 * `Miss2` means we require at least 2 to match
 * `RequireLayerA` means layer A is required to match
 
-`majorityLogic` is used in the function [[checkLogicInternally()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L617]] after [[setInternalCams()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L607]] is executed by [[checkPattern()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L551]].
+The above conditions, based on `majorityLogic`, are checked in the function [[checkLogicInternally()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L617]]. Since `majorityLogic` is a binary array of form `[1, 1, 1, 1]`, it is possible to have multiple conditions necessary for finding a track. When these conditions are met, `bLogic` is set to true, and `if bLogic: self.iDataOut[i][j] = 1;`. iDataOut is the two-dimensional array which ...
+
+`checkLogicInternally()` is called in [[checkPattern()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L551]] after [[setInternalCams()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L607]]. `setInternalCams()` checks for matching patterns based on the pattern array passed to `checkPattern` by looping through each index in the chip. If a match is found, the position's corresponding `iCamState` is set to 1:
+```python
+    def setInternalCams(self, pattern):
+        for i in range(128):
+            for j in range(32):
+                if self.iInputA[i][j] == pattern[0]: self.iCamStateA[i][j] = 1;
+                if self.iInputB[i][j] == pattern[1]: self.iCamStateB[i][j] = 1;
+                if self.iInputC[i][j] == pattern[2]: self.iCamStateC[i][j] = 1;
+                if self.iInputD[i][j] == pattern[3]: self.iCamStateD[i][j] = 1;
+```
 
 Next: add checkPattern() and see what new lines are added to the instructions
 
