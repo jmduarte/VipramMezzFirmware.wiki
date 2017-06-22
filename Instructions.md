@@ -102,7 +102,7 @@ Note that the [[majority logic variable|https://github.com/jmduarte/VipramMezzFi
 * `Miss2` means we require at least 2 to match
 * `RequireLayerA` means layer A is required to match
 
-`majorityLogic` is used in the function [[`checkLogicInternally()`|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L617]], after `[[setInternalCams()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L607]]` is executed by `[[checkPattern()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L551]]`.
+`majorityLogic` is used in the function [[checkLogicInternally()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L617]] after [[setInternalCams()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L607]] is executed by [[checkPattern()|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L551]].
 
 Next: add checkPattern() and see what new lines are added to the instructions
 
