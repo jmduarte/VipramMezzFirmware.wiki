@@ -53,10 +53,9 @@ Open a new terminal and run the following:
 source /home/ntran/Documents/VipramTesting2015/setupHAL.sh
 python Run_Original.py --odir dat --runExampleTest 2>&1 | tee test_simple.log
 ```
-This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _dat_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_. The entire code for the example test can be seen below.
+This runs the example test found in [[example1.py|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/example1.py#L15]]. `--odir dat` writes the instruction file to the _dat_ folder, and `2>&1 | tee test\_simple.log` writes the terminal display to _test\_simple.log_. The code for the example test can be seen below.
 ```python
 def exampleTest(filename):
-
 	inputPattern = inputBuilder("dat/"+filename+".root");
 	inputPattern.initializeLoadPhase();
 	inputPattern.loadUniformPatterns(99, 27, 4095, 1);
@@ -64,7 +63,7 @@ def exampleTest(filename):
 	inputPattern.close();
         return inputPattern;
 ```
-In `exampleTest()`, the mezzanine instructions are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
+The mezzanine instructions written by `exampleTest()` are structured as [[follows|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputVisualizerClass.py#L103]]:
 
 | `InputD_bit0` | `InputD` | `InputC_bit0`| `InputC`| `InputB_bit0` | `InputB` | `InputA_bit0` | `InputA` | `ColAdr` | `RowAdr` | `EventReset` | `LatchData` | `Primary` | `RunMode` | `Miss0` | `Miss1` | `Miss2` | `RequireLayerA` | `CheckData` | `dataExpected` | `compareNow` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -81,7 +80,7 @@ In `exampleTest()`, the mezzanine instructions are structured as [[follows|https
 |1|0bde|1|0bde|1|0bde|1|0bde|01b|063|0|0|0|0|0|0|0|0|0|11111111111111111111111111111111|0|
 |0|0000|0|0000|0|0000|0|0000|000|001|1|0|0|1|1|0|0|0|0|00000000000000000000000000000000|0|
 
-Running the example test produces the following input instruction file in _/dat/tmp_i.txt_. This is written using the above structure, except hexadecimal is converted to binary and lines are reversed horizontally.
+Running the example test produces the following input instruction file in _/dat/tmp_i.txt_. This is written using the above structure, except hexadecimal is converted to binary and lines are reversed.
 ```
 011111111111111111111111111111111000001000000000000000000000000000001000000000000000100000000000000010000000000000001
 011111111111111111111111111111111000001001100011110111111111111110001111111111111000111111111111100011111111111110001
@@ -97,11 +96,12 @@ Running the example test produces the following input instruction file in _/dat/
 000000000000000000000000000000000000110011000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
-Note the majority logic variable given as input to `initializeRunPhase()` is defined as [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`], where
-* `Miss0` means we require all 4 CAM cells
-* `Miss1` means we require at least 3
-* `Miss2` means we require at least 2
-* `RequireLayerA` means layer A is required
+Note that the [[majority logic variable|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L438]] given as input to [[`initializeRunPhase()`|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L405]] is defined as [`Miss0`, `Miss1`, `Miss2`, `RequireLayerA`], where
+* `Miss0` means we require all 4 CAM cells to match
+* `Miss1` means we require at least 3 to match
+* `Miss2` means we require at least 2 to match
+* `RequireLayerA` means layer A is required to match
+'majorityLogic' is used in the function [['checkLogicInternally()'||https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L617]], after [['setInternalCams()'|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L607]] is ran by [['checkPattern()'|https://github.com/jmduarte/VipramMezzFirmware/blob/Testing2017/TestingPackage2015/interface/pVIPRAM_inputBuilderClass.py#L551]].
 
 Next: add checkPattern() and see what new lines are added to the instructions
 
