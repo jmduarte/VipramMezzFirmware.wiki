@@ -1,2 +1,1 @@
-* Find delay of change in output bit when switching rowaddress. Is most likely a fixed time delay.
-* 
+* Find delay of change in output bit when switching rowaddress (is most likely a fixed time delay)
