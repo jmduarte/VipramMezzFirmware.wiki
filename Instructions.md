@@ -26,6 +26,17 @@ TODO
    * Press shift and then press CURRENT ↑ / VOLTS ↑ to switch between Out 1 / Out 2
    * Press ON/OFF to toggle power current to the mezzanine. If the power supply is hooked up properly, a green light should be on underneath the mezzanine.
 
+##Compiling the firmware (if needed)
+```bash
+ git clone https://github.com/nhanvtran/VipramMezzFirmware
+ cp -r top_mezz mymezz1
+ cd mymezz1
+ source setup_environment.sh
+ bash $REPOS_FW_DIR/ipbus/firmware/example_designs/scripts/setup.sh
+ xtclsh $REPOS_BUILD_DIR/build_project.tcl
+```
+ * This will create top.bit file to be loaded into FPGA and all the axillary files (to check for timing constraints etc)
+
 ## Loading the firmware
  * Set up ROOT: run _setupHAL.sh_
  * To do so, type the following into the terminal:
