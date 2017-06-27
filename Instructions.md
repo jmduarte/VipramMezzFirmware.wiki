@@ -27,7 +27,7 @@ TODO
    * Press shift and then press CURRENT ↑ / VOLTS ↑ to switch between Out 1 / Out 2
    * Press ON/OFF to toggle power current to the mezzanine. If the power supply is hooked up properly, a green light should be on underneath the mezzanine.
 
-## Compiling the firmware (if needed)
+## Compiling the firmware
 ```bash
  git clone https://github.com/nhanvtran/VipramMezzFirmware
  cp -r top_mezz mymezz1
